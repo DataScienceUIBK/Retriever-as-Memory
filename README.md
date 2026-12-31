@@ -7,6 +7,7 @@
 
 ### The retriever that finds documents for a search agent is also its memory.
 
+[![Paper](https://img.shields.io/badge/Paper-PDF-d55e00)](paper/RaM.pdf)
 [![Model](https://img.shields.io/badge/Model-RaM--BERT-d55e00?logo=huggingface&logoColor=white)](https://huggingface.co/DataScience-UIBK/RaM-BERT)
 [![Data](https://img.shields.io/badge/Data-RaM--BERT--Data-d55e00?logo=huggingface&logoColor=white)](https://huggingface.co/datasets/DataScience-UIBK/RaM-BERT-Data)
 [![Tests](https://github.com/DataScienceUIBK/Retriever-as-Memory/actions/workflows/tests.yml/badge.svg)](https://github.com/DataScienceUIBK/Retriever-as-Memory/actions/workflows/tests.yml)
@@ -32,8 +33,8 @@ retriever that the agent already uses for its searches brings the 12 best items 
   late interaction, trained on searches that LLM agents wrote, with the reasoning in front of the query.
 
 This repository holds the memory as a small Python library, the complete search agent, the training code of the retriever, and
-everything that is needed to reproduce the paper *Retriever as a Memory: A Harness for Optimizing Memory Context for Long-Horizon
-Search Agents*.
+everything that is needed to reproduce the paper [*Retriever as a Memory: A Harness for Optimizing Memory Context for Long-Horizon
+Search Agents*](paper/RaM.pdf).
 
 ## Quick start
 
