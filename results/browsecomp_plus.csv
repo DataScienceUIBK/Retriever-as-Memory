@@ -1,0 +1,21 @@
+run,llm,window,reset_at,retriever,policy,recall_tool,after_a_cut_reply,config,set,accuracy_qwen3_32b,accuracy_qwen3_5_27b,evidence_recall,searches,documents_read,recalls
+qwen-32k_plain_pair1,Qwen3.6-27B,32K,24000,RaM-BERT,plain reset,no,forced answer,qwen3.6-27b_32k,policy=plain after_cut=answer,77.71,79.76,84.01,51.0,5.2,0.0
+qwen-32k_ram_pair1,Qwen3.6-27B,32K,24000,RaM-BERT,RaM,no,forced answer,qwen3.6-27b_32k,after_cut=answer,79.76,81.45,80.99,49.6,5.2,0.0
+qwen-32k_plain_pair2,Qwen3.6-27B,32K,24000,RaM-BERT,plain reset,no,continue,qwen3.6-27b_32k,policy=plain,78.07,80.00,84.87,52.0,5.0,0.0
+qwen-32k_ram_pair2,Qwen3.6-27B,32K,24000,RaM-BERT,RaM,no,continue,qwen3.6-27b_32k,,80.36,82.17,82.56,53.2,5.5,0.0
+qwen-32k_plain_pair3,Qwen3.6-27B,32K,24000,RaM-BERT,plain reset,no,continue,qwen3.6-27b_32k,policy=plain,79.76,81.33,85.36,53.1,5.1,0.0
+qwen-32k_ram_pair3,Qwen3.6-27B,32K,24000,RaM-BERT,RaM,no,continue,qwen3.6-27b_32k,,81.20,82.77,82.55,49.3,5.4,0.0
+qwen-64k_plain,Qwen3.6-27B,64K,48000,RaM-BERT,plain reset,no,continue,qwen3.6-27b_64k,policy=plain,83.61,85.66,85.19,42.2,2.9,0.0
+qwen-64k_ram,Qwen3.6-27B,64K,48000,RaM-BERT,RaM,no,continue,qwen3.6-27b_64k,,86.02,88.19,86.00,47.7,3.4,0.0
+qwen-32k_ram-recall,Qwen3.6-27B,32K,24000,RaM-BERT,RaM,yes,forced answer,qwen3.6-27b_32k,recall=true after_cut=answer,79.04,80.36,81.17,58.4,6.0,0.1
+qwen-32k_recency,Qwen3.6-27B,32K,24000,RaM-BERT,recency restore,no,forced answer,qwen3.6-27b_32k,policy=recency after_cut=answer,77.11,79.28,83.15,48.9,4.5,0.0
+qwen-32k_summary,Qwen3.6-27B,32K,24000,RaM-BERT,LLM summary,no,forced answer,qwen3.6-27b_32k,policy=summary after_cut=answer,80.12,81.33,81.63,47.3,3.5,0.0
+qwen-32k_summary-ram-recall,Qwen3.6-27B,32K,24000,RaM-BERT,LLM summary + RaM,yes,forced answer,qwen3.6-27b_32k,policy=summary recall=true after_cut=answer,79.52,80.72,80.65,51.3,4.9,0.0
+qwen-32k_plain_hidden-reasoning,Qwen3.6-27B,32K,24000,RaM-BERT,plain reset,no,forced answer,qwen3.6-27b_32k,policy=plain read_reasoning=false after_cut=answer,60.60,61.93,71.31,38.0,2.2,0.0
+qwen-32k_ram-recall_hidden-reasoning,Qwen3.6-27B,32K,24000,RaM-BERT,RaM,yes,forced answer,qwen3.6-27b_32k,recall=true read_reasoning=false after_cut=answer,66.27,68.19,71.71,39.3,2.4,0.1
+clm-setting_plain,Qwen3.6-27B,32K,23560,Qwen3-Embedding-8B,plain reset,no,continue,qwen3.6-27b_clm-setting,policy=plain recall=false,53.25,54.82,68.72,110.2,3.6,0.0
+clm-setting_ram-recall,Qwen3.6-27B,32K,23560,Qwen3-Embedding-8B,RaM,yes,continue,qwen3.6-27b_clm-setting,,59.88,61.33,64.45,143.8,4.7,0.0
+minimax_full-agent,MiniMax-M2.5,196K,120000,RaM-BERT,RaM,yes,forced answer,minimax-m2.5_196k,,88.19,,89.19,16.7,3.5,0.2
+minimax_ram-recall_no-focused-reading,MiniMax-M2.5,196K,120000,RaM-BERT,RaM,yes,forced answer,minimax-m2.5_196k,focused_reading=false,86.75,,88.83,17.1,3.3,0.2
+minimax_plain_no-focused-reading,MiniMax-M2.5,196K,120000,RaM-BERT,plain reset,no,forced answer,minimax-m2.5_196k,policy=plain recall=false focused_reading=false,87.35,,90.09,20.4,3.0,0.0
+gpt-oss-120b_search-only,gpt-oss-120b (high),131K,,RaM-BERT,none,no,,harness/gpt_oss.py,,65.78,,76.44,18.3,0.0,0.0

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: If you use this software, the model or the data, please cite the paper.
+title: "Retriever as a Memory: A Harness for Optimizing Memory Context for Long-Horizon Search Agents"
+type: software
+authors:
+  - {family-names: Abdallah, given-names: Abdelrahman, affiliation: University of Innsbruck}
+  - {family-names: Ali, given-names: Mohammed, affiliation: University of Innsbruck}
+  - {family-names: Holdcroft, given-names: Jamie, affiliation: UNSW Sydney}
+  - {family-names: Abdul-Mageed, given-names: Muhammad, affiliation: The University of British Columbia}
+  - {family-names: Jatowt, given-names: Adam, affiliation: University of Innsbruck}
+version: 1.0.0
+date-released: "2026-12-31"
+license: Apache-2.0
+repository-code: https://github.com/DataScienceUIBK/Retriever-as-Memory
+url: https://huggingface.co/DataScience-UIBK/RaM-BERT

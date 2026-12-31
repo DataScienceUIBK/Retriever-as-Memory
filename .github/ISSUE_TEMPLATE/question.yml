@@ -1,0 +1,10 @@
+name: Question
+description: About the paper, the memory, the model or the data
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true

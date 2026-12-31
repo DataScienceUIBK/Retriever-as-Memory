@@ -1,0 +1,29 @@
+# Qwen3.6-27B in the setting of CLM (arXiv 2609.37725): Qwen3-Embedding-8B searches and ranks the memory, replies of at most
+# 4,096 tokens, a reset at 23,560 tokens. The baseline: --set policy=plain recall=false
+agent:
+  model: Qwen/Qwen3.6-27B
+  policy: ram
+  recall: true
+  window: 32768
+  reset_at: 23560
+  keep_turn: 42000
+  restore: 12
+  verify: false
+  persist: 0
+  max_reply_tokens: 4096
+  after_cut: continue
+  temperature: 0.7
+  top_p: 0.95
+  top_k: 20
+
+tools:
+  k: 10
+  reasoning_in_query: false
+  focused_reading: false  # get_document returns the first 8,192 tokens
+
+serve:
+  search_servers: 4       # one per GPU
+  search_args: --engine dense
+  llm_servers: 2
+  vllm: --disable-custom-all-reduce --gpu-memory-utilization 0.60 --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3
+  threads: 32

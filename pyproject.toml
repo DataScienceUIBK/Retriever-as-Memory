@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retriever-as-memory"
+version = "1.0.0"
+description = "RaM: a retriever as the memory of long-horizon search agents. Store everything, reset the context, restore what matters."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Abdelrahman Abdallah" }, { name = "Mohammed Ali" }, { name = "Jamie Holdcroft" },
+    { name = "Muhammad Abdul-Mageed" }, { name = "Adam Jatowt" },
+]
+keywords = ["agents", "memory", "retrieval", "context engineering", "late interaction", "ColBERT", "deep research"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []  # RaM with BM25 needs nothing but Python
+
+[project.optional-dependencies]
+# RaM-BERT as the ranker, the retrieval server and the index
+# (the index also needs FastPlaid 1.7, newer than what PyLate asks for: scripts/install_fast_plaid.sh)
+retriever = [
+    "pylate==1.6.0", "sentence-transformers==5.3.0", "transformers==5.3.0", "torch>=2.9", "datasets>=3.6", "pyarrow",
+    "pytrec-eval-terrier", "usearch>=2.21",
+]
+# the search agent (the LLM runs behind any OpenAI-compatible server)
+agent = ["openai>=1.60", "pyyaml>=6", "transformers"]
+# training RaM-BERT; add flash-attn==2.8.3 (docs/retriever.md)
+train = ["retriever-as-memory[retriever]", "accelerate>=1.10", "openai>=1.60"]
+dev = ["openai>=1.60", "pyyaml>=6", "pytest>=8", "ruff~=0.17.8"]
+
+[project.urls]
+Homepage = "https://github.com/DataScienceUIBK/Retriever-as-Memory"
+Model = "https://huggingface.co/DataScience-UIBK/RaM-BERT"
+Data = "https://huggingface.co/datasets/DataScience-UIBK/RaM-BERT-Data"
+
+[tool.setuptools.packages.find]
+include = ["ram", "harness", "train", "train.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "RUF005", "RUF012", "B905", "SIM105", "SIM108", "SIM115"]
+
+[tool.ruff.lint.per-file-ignores]
+"harness/prompts.py" = ["E501"]  # the benchmark's prompt, word for word
+"train/train.py" = ["E402"]      # imports after the repository root is on the path
+"train/package.py" = ["E402"]
+"tests/*" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ram", "harness", "train", "settings", "simulation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

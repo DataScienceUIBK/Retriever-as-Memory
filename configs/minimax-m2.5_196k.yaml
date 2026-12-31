@@ -1,0 +1,31 @@
+# MiniMax-M2.5 with its full window: the full agent of the paper.
+# Without focused reading: --set focused_reading=false;  plain reset: --set policy=plain recall=false focused_reading=false
+agent:
+  model: MiniMaxAI/MiniMax-M2.5
+  policy: ram
+  recall: true
+  window: 196608
+  reset_at: 120000
+  keep_turn: 0            # a reset keeps only the question
+  restore: 12
+  verify: true
+  persist: 80
+  max_reply_tokens: 32768
+  after_cut: answer
+  fit_reply: false
+  final_without_thinking: false
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 40
+
+tools:
+  k: 10
+  reasoning_in_query: true
+  focused_reading: true
+
+serve:
+  search_servers: 1       # on the last GPU, next to vLLM
+  llm_servers: 1          # all four GPUs
+  vllm: --disable-custom-all-reduce --gpu-memory-utilization 0.77 --trust-remote-code --enable-auto-tool-choice --tool-call-parser minimax_m2 --reasoning-parser minimax_m2_append_think
+  threads: 8
+  startup_minutes: 40

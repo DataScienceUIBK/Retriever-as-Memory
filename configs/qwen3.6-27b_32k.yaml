@@ -1,0 +1,29 @@
+# Qwen3.6-27B with a 32K window: the main setting of the paper.
+# Policies: --set policy=plain | summary | recency | ram;  recall tool: --set recall=true
+agent:
+  model: Qwen/Qwen3.6-27B
+  policy: ram
+  recall: false
+  window: 32768           # tokens
+  reset_at: 24000         # a reset when the context passes this many tokens
+  keep_turn: 42000        # a reset keeps the newest turn, its tool results whole up to this many characters
+  restore: 12             # items that come back after a reset
+  verify: true
+  persist: 80
+  max_reply_tokens: 16384
+  after_cut: continue     # pairs 2 and 3 of the paper; pair 1 and the other policies: after_cut=answer
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 20
+
+tools:
+  k: 10
+  reasoning_in_query: true
+  focused_reading: true
+
+# What harness/launch.py starts on one node with 4 GPUs (80 GB each)
+serve:
+  search_servers: 8       # two per GPU, next to vLLM
+  llm_servers: 2          # two GPUs each
+  vllm: --disable-custom-all-reduce --gpu-memory-utilization 0.60 --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3
+  threads: 64

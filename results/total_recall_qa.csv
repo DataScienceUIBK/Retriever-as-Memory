@@ -1,0 +1,4 @@
+run,llm,window,policy,config,set,exact_match,soft_match_1,soft_match_5,soft_match_10,entity_recall
+qwen-32k_plain,Qwen3.6-27B,32K,plain reset,qwen3.6-27b_32k,policy=plain after_cut=answer,37.28,43.79,47.93,54.44,86.39
+qwen-32k_ram,Qwen3.6-27B,32K,RaM,qwen3.6-27b_32k,after_cut=answer,49.11,55.03,62.72,69.23,82.38
+minimax_full-agent,MiniMax-M2.5,196K,RaM + recall tool,minimax-m2.5_196k,,50.3,55.62,62.13,66.27,82.59

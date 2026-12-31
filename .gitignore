@@ -1,0 +1,11 @@
+# downloads, indexes, checkpoints, decrypted benchmark questions and runs: never commit them
+work/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv*/
+build/
+dist/
+.DS_Store
